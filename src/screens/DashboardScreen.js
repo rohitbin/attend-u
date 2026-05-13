@@ -31,7 +31,7 @@ const DashboardScreen = ({ navigation }) => {
   const teachers = qData?.teachers || [];
   const students = qData?.students || [];
   const attendance = qData?.attendance || [];
-  const isExpired = qData?.endDate && new Date(qData.endDate) < new Date();
+  const isExpired = qData?.endDate && new Date(qData.endDate).setHours(23, 59, 59, 999) < Date.now();
 
   const mutation = useMutation({
     mutationFn: async ({ payload, action, id }) => {
@@ -360,7 +360,7 @@ const DashboardScreen = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container}>
       {/* Subscription Expiry Modal */}
-      <Modal visible={isExpired} transparent animationType="fade">
+      <Modal visible={!!isExpired} transparent animationType="fade">
         <View style={styles.expiredOverlay}>
           <View style={styles.expiredContent}>
             <View style={styles.expiredIconBox}>

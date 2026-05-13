@@ -23,7 +23,7 @@ const TeacherDashboardScreen = ({ navigation }) => {
   const { data: tData, isLoading: loading, isError, refetch } = useTeacherData(teacherData?.id);
   const students = tData?.students || [];
   const attendanceHistory = tData?.attendanceHistory || [];
-  const isExpired = tData?.endDate && new Date(tData.endDate) < new Date();
+  const isExpired = tData?.endDate && new Date(tData.endDate).setHours(23, 59, 59, 999) < Date.now();
   const [showPicker, setShowPicker] = useState(false);
   const [studentModalVisible, setStudentModalVisible] = useState(false);
   const [studentForm, setStudentForm] = useState({ name: '', rollNumber: '', studentId: '', parentPhone: '' });
@@ -312,7 +312,7 @@ const TeacherDashboardScreen = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container}>
       {/* Subscription Expiry Modal */}
-      <Modal visible={isExpired} transparent animationType="fade">
+      <Modal visible={!!isExpired} transparent animationType="fade">
         <View style={styles.expiredOverlay}>
           <View style={styles.expiredContent}>
             <View style={styles.expiredIconBox}>
